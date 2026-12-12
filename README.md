@@ -27,7 +27,7 @@ capture-04 raised no alerts, so it was not analyzed further.
 
 ## Custom detection rules
 
-Full rule text is in [`rules/proj3.rules`](rules/proj3.rules).
+Full rule text is in [`proj3.rules`](proj3.rules).
 
 | SID | Detects | Technique |
 |---|---|---|
@@ -44,19 +44,19 @@ All four alerting rules fired on their target captures (capture-08 through captu
 ## Screenshots
 
 **TCP port scan alert (capture-01)**
-![TCP portscan](screenshots/01-tcp-portscan-alert.png)
+![TCP portscan](01-tcp-portscan-alert.png)
 
 **Teardrop alert and overlapping fragment (capture-05)**
-![Teardrop alert](screenshots/02-teardrop-alert.png)
-![Overlapping fragment](screenshots/03-teardrop-overlapping-fragment.png)
+![Teardrop alert](02-teardrop-alert.png)
+![Overlapping fragment](03-teardrop-overlapping-fragment.png)
 
 **Anonymous IPC$ connection and one-byte pipe writes (capture-06)**
-![SMB IPC$](screenshots/04-smb-anonymous-ipc.png)
-![One-byte writes](screenshots/05-smb-one-byte-pipe-writes.png)
+![SMB IPC$](04-smb-anonymous-ipc.png)
+![One-byte writes](05-smb-one-byte-pipe-writes.png)
 
 **Custom rules and a matching alert**
-![Rules](screenshots/06-custom-rules.png)
-![Reverse shell alert](screenshots/07-reverse-shell-dns-alert.png)
+![Rules](06-custom-rules.png)
+![Reverse shell alert](07-reverse-shell-dns-alert.png)
 
 ## Takeaways
 
@@ -66,9 +66,9 @@ All four alerting rules fired on their target captures (capture-08 through captu
 
 ## Files
 
-- `rules/proj3.rules`: custom Snort rules
+- `proj3.rules`: custom Snort rules
 - `report.pdf`: full write-up with all screenshots
-- `screenshots/`: selected evidence
+- ``: selected evidence
 
 The packet captures are course-provided and are not included.
 
