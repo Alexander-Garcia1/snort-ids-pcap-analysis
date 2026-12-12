@@ -1,0 +1,18 @@
+# COMP 447 Project 3 - custom Snort rules (Group 4)
+# Snort 2.9.7.0. Alert names reference the assignment's numbering (Capture 7-10),
+# which correspond to files capture-08 through capture-11.
+
+# TFTP write request (opcode 0x0002) for rfc1350.txt
+alert udp any any -> 192.168.0.13 69 (msg:"Capture 7 Write Requested"; content:"|00 02|"; offset:0; depth:2; content:"rfc1350.txt"; sid:10005450; rev:1;)
+
+# Windows command prompt (C:\>) coming from source port 53 = reverse shell disguised as DNS
+alert tcp any 53 -> any any (msg:"Capture 8 Reverse Shell via DNS"; content:"C|3A 5C|>"; sid:10005451; rev:1;)
+
+# RADIUS Access-Accept (code 2) for user steve
+alert udp any 1812 -> any any (msg:"Capture 9 RADIUS Auth Passed"; content:"|02|"; offset:0; depth:1; content:"steve"; sid:10005452; rev:1;)
+
+# Kaspersky update, step 1: silently mark the flow when avp.klb is retrieved
+alert tcp any any -> 80.239.144.76 21 (msg:"Kaspersky avp.klb requested"; flow:to_server,established; content:"RETR"; content:"avp.klb"; flowbits:set,kav.klb; flowbits:noalert; sid:10005453; rev:1;)
+
+# Kaspersky update, step 2: alert only if avp.set is retrieved in the same flow
+alert tcp any any -> 80.239.144.76 21 (msg:"Capture 10 Kaspersky Successful Update"; flow:to_server,established; content:"RETR"; content:"avp.set"; flowbits:isset,kav.klb; sid:10005454; rev:1;)
